@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste do ícone — Calendário Escolar</title>
+<link rel="icon" href="favicon-32.png">
+<style>
+  body { font-family: system-ui, Arial, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; color: #0f172a; }
+  h1 { font-size: 20px; } h3 { margin-top: 24px; } li { margin: 8px 0; line-height: 1.4; }
+  .ok { color: #047857; font-weight: 700; } .no { color: #b91c1c; font-weight: 700; } .av { color: #b45309; font-weight: 700; }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; word-break: break-all; font-size: 12px; }
+  img.t { width: 32px; height: 32px; vertical-align: middle; margin-right: 8px; border: 1px solid #e2e8f0; background: #e2e8f0; }
+  #resumo { padding: 12px 14px; border-radius: 10px; font-weight: 700; margin: 14px 0; background: #f1f5f9; }
+</style>
+</head>
+<body>
+<h1>🔎 Teste do ícone (diagnóstico)</h1>
+<p>Esta página confere, no <b>seu navegador</b>, se os arquivos do atalho estão no GitHub. Pode apagá-la depois.</p>
+<div id="resumo">Testando…</div>
+
+<h3>1. Arquivos de ícone (têm que estar na mesma pasta do index.html)</h3>
+<ol id="lista"></ol>
+
+<h3>2. Configuração publicada</h3>
+<ul id="versao"></ul>
+
+<script>
+var base = location.href.replace(/[^\/]*$/, '');
+var erros = 0, avisos = 0;
+function marca(li, nivel, txt) { var st = li.querySelector('span'); st.className = nivel; st.innerHTML = txt; if (nivel === 'no') erros++; if (nivel === 'av') avisos++; fim(); }
+var pend = 0;
+function fim() { if (pend > 0) return; var r = document.getElementById('resumo');
+  if (erros) { r.style.background = '#fee2e2'; r.style.color = '#991b1b'; r.textContent = '❌ ' + erros + ' problema(s). Veja os itens em vermelho abaixo.'; }
+  else if (avisos) { r.style.background = '#fef3c7'; r.style.color = '#92400e'; r.textContent = '⚠️ Quase tudo certo. Veja os avisos em laranja.'; }
+  else { r.style.background = '#d1fae5'; r.style.color = '#065f46'; r.textContent = '✅ Tudo certo: os ícones estão publicados.'; } }
+
+var alvos = [
+  ['apple-touch-icon.png', 'Ícone do iPhone (precisa ser 180×180)', 180],
+  ['icon-192.png', 'Ícone do app Android (192×192)', 192],
+  ['icon-512.png', 'Ícone do app Android (512×512)', 512],
+  ['icon-maskable-512.png', 'Ícone adaptável do Android (512×512)', 512],
+  ['favicon-32.png', 'Ícone da aba (32×32)', 32],
+  ['favicon.ico', 'Ícone da aba (.ico)', 0]
+];
+var ol = document.getElementById('lista');
+alvos.forEach(function (a) {
+  var url = base + a[0];
+  var li = document.createElement('li');
+  li.innerHTML = '<img class="t" alt=""><b>' + a[1] + '</b> — <span>testando…</span><br><code>' + url + '</code>';
+  ol.appendChild(li); pend++;
+  var img = li.querySelector('img');
+  img.onload = function () {
+    pend--;
+    if (a[2] && (img.naturalWidth !== a[2] || img.naturalHeight !== a[2])) marca(li, 'av', '⚠️ carrega, mas mede ' + img.naturalWidth + '×' + img.naturalHeight + ' (esperado ' + a[2] + '×' + a[2] + ')');
+    else marca(li, 'ok', '✅ carrega (' + img.naturalWidth + '×' + img.naturalHeight + ')');
+  };
+  img.onerror = function () { pend--; marca(li, 'no', '❌ NÃO carrega — arquivo ausente (erro 404) ou em outra pasta'); };
+  img.src = url + '?t=' + Date.now();
+});
+
+var v = document.getElementById('versao');
+function item(nivel, txt) { var li = document.createElement('li'); li.innerHTML = '<span class="' + nivel + '">' + (nivel === 'ok' ? '✅' : nivel === 'av' ? '⚠️' : '❌') + '</span> ' + txt; v.appendChild(li); if (nivel === 'no') erros++; if (nivel === 'av') avisos++; }
+pend++;
+Promise.all([
+  fetch(base + 'index.html?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+    item(/href="apple-touch-icon\.png/.test(t) ? 'ok' : 'no', /href="apple-touch-icon\.png/.test(t) ? 'index.html é a versão nova (ícones na raiz)' : 'index.html ainda é a versão ANTIGA (aponta para a pasta icons). Envie o index.html novo.');
+    var mm = /URL_EXEC = '(https:\/\/script\.google\.com\/[^']*\/exec)'/.exec(t);
+    if (!mm) item('no', 'endereço /exec NÃO configurado no index.html publicado');
+    else item('ok', 'endereço /exec configurado (final …' + mm[1].slice(-14) + '). Confira se é o da sua implantação atual.');
+  }).catch(function () { item('no', 'não consegui ler o index.html'); }),
+  fetch(base + 'manifest.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (m) {
+    item('ok', 'manifest.json ok: ' + m.name);
+    var ruins = (m.icons || []).filter(function (i) { return /^icons\//.test(i.src); });
+    if (ruins.length) item('no', 'manifest.json ainda é o ANTIGO (ícones na pasta icons/). Envie o manifest.json novo.');
+  }).catch(function () { item('no', 'manifest.json não encontrado'); }),
+  ('serviceWorker' in navigator ? navigator.serviceWorker.getRegistration().then(function (r) {
+    item(r ? 'ok' : 'av', r ? 'service worker instalado (o Android pode oferecer "Instalar app")' : 'service worker ainda não instalado: abra a página principal uma vez, espere uns segundos e atualize esta.');
+  }) : Promise.resolve(item('av', 'este navegador não usa service worker')))
+]).then(function () { pend--; fim(); });
+var f = document.createElement('li');
+f.innerHTML = 'Se você vê o calendário azul no ícone da <b>aba desta página</b>, o navegador está lendo o ícone.';
+v.appendChild(f);
+</script>
+</body>
+</html>

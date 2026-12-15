@@ -1,0 +1,48 @@
+CALENDÁRIO ESCOLAR — ATALHO PARA O CELULAR (GitHub Pages)
+==========================================================
+
+O QUE MUDOU NESTA VERSÃO (por que o ícone não aparecia)
+- Os ícones agora ficam NA RAIZ, junto do index.html. Não existe mais a pasta "icons".
+  (O envio pelo navegador do GitHub costuma não levar pastas — era a causa mais comum do ícone não aparecer.)
+- O ícone do iPhone (apple-touch-icon.png) é 180x180, SEM transparência.
+- O ícone adaptável do Android (icon-maskable-512.png) tem o desenho dentro da área segura.
+- O sw.js não quebra mais se faltar algum arquivo.
+- Os endereços dos arquivos levam "?v=5" para o celular não usar a cópia antiga.
+
+ARQUIVOS (todos na raiz do repositório, nenhum dentro de pasta) — 13 no total
+  index.html, manifest.json, sw.js, teste-icone.html
+  apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png
+  favicon-32.png, favicon-48.png, favicon.ico, icone.svg, LEIA-ME.txt
+
+COMO ENVIAR AO GITHUB
+1. Extraia o .zip no computador e ABRA a pasta extraída.
+2. No repositório: Add file > Upload files.
+3. Selecione TODOS os arquivos de dentro da pasta (Ctrl+A) e arraste. Não arraste a pasta nem o .zip.
+4. Confirme a substituição dos arquivos que já existem e clique em Commit changes.
+5. (Opcional) Se existir a pasta "icons" antiga no repositório, pode apagá-la: abra a pasta, clique nos três
+   pontinhos de cada arquivo > Delete file. Ela não é mais usada.
+6. Settings > Pages: Deploy from a branch, branch main, pasta /(root). Espere 1 a 2 minutos.
+
+CONFERIR ANTES DE USAR NO CELULAR
+Abra  https://SEU-USUARIO.github.io/REPOSITORIO/teste-icone.html
+Tudo precisa aparecer com ✅. Se algo estiver em vermelho, o arquivo não foi enviado ou está em outra pasta.
+
+COMO ADICIONAR À TELA INICIAL
+Sempre a partir do endereço do GITHUB (https://SEU-USUARIO.github.io/REPOSITORIO/), nunca do link /exec.
+- iPhone: abra no SAFARI > botão Compartilhar > Adicionar à Tela de Início.
+- Android: abra no CHROME > menu ⋮ > Instalar app (se aparecer só "Adicionar à tela inicial", abra o teste-icone.html e veja o que falta).
+Não funciona pelo navegador interno do WhatsApp/Instagram: abra no Safari ou no Chrome.
+
+ÍCONE ANTIGO NO CELULAR?
+O iPhone grava o ícone na hora em que você adiciona. Remova o atalho antigo, feche o Safari e adicione de novo.
+No Android, remova o app instalado e instale de novo.
+
+CONFIGURAÇÃO
+- Endereço do app: no index.html, a linha  var URL_EXEC = '...';  (termina em /exec).
+- O que abre ao tocar no ícone: var PARAMETROS_PADRAO (visitante com as duas zonas é o padrão).
+- Master: https://SEU-USUARIO.github.io/REPOSITORIO/?master
+- Admin:  https://SEU-USUARIO.github.io/REPOSITORIO/?page=admin
+- A implantação do Apps Script precisa estar com "Executar como: Eu" e "Quem pode acessar: Qualquer pessoa",
+  e o doGet precisa devolver TODAS as telas com setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL).
+- Depois de mudar o Code.gs: Implantar > Gerenciar implantações > Editar > Nova versão (o /exec não muda).
+  Se criar "Nova implantação", o /exec muda e é preciso atualizar a linha URL_EXEC no index.html.

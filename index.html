@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendário Escolar</title>
+<meta name="description" content="Calendário Escolar Digital">
+<meta name="theme-color" content="#0f172a">
+
+<link rel="manifest" href="manifest.json?v=5">
+<!-- Ícone da aba: embutido na página (não depende de pasta, de outro site nem de cache de arquivo) -->
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<link rel="shortcut icon" href="favicon.ico?v=5">
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Calendário">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+<style>
+  html, body { height: 100%; margin: 0; background: #0f172a; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #fff; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+  #carregando {
+    position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px;
+    background: radial-gradient(circle at 15% 20%, rgba(56,189,248,.35), transparent 45%), radial-gradient(circle at 85% 80%, rgba(99,102,241,.40), transparent 50%), linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0369a1 100%);
+    transition: opacity .4s ease, visibility .4s ease;
+  }
+  #carregando.fim { opacity: 0; visibility: hidden; pointer-events: none; }
+  #carregando img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+  #carregando h1 { margin: 0; font-size: 24px; }
+  #carregando p { margin: 0; color: #bae6fd; font-size: 14px; }
+  #carregando .barra { width: 150px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.2); overflow: hidden; }
+  #carregando .barra i { display: block; height: 100%; width: 40%; border-radius: 4px; background: #fff; animation: vai 1.1s ease-in-out infinite; }
+  @keyframes vai { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+  #carregando a { color: #fff; background: #0369a1; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; display: none; }
+  #carregando.demora a { display: inline-block; }
+  #aviso { display: none; }
+  #aviso code { background: rgba(255,255,255,.15); padding: 2px 6px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) { #carregando .barra i { animation: none; } }
+</style>
+</head>
+<body>
+
+<div id="carregando" role="status" aria-label="Carregando o Calendário Escolar">
+  <img src="icon-192.png?v=5" alt="Calendário Escolar">
+  <h1>Calendário Escolar</h1>
+  <p id="msg">Carregando o calendário…</p>
+  <div class="barra"><i></i></div>
+  <a id="abrirDireto" href="#" target="_top" rel="noopener">Abrir direto no navegador</a>
+  <div id="aviso"></div>
+</div>
+
+<iframe id="app" title="Calendário Escolar" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<script>
+/* ============================ CONFIGURAÇÃO (edite só estas 2 linhas) ============================ */
+
+// 1) Cole aqui o endereço do seu app (Implantar > Gerenciar implantações > URL do app da Web). Termina em /exec.
+var URL_EXEC = 'https://script.google.com/macros/s/AKfycbx12EqkOLJS5MQ3DUMnJ4_lLiA0s5TcpY1pNrj1gAxyzTd3BDaFwfkdykat_yBbpqeXuw/exec';
+
+// 2) O que abrir quando o ícone for tocado, se o endereço não trouxer nada:
+//    '?page=visualizar&zona=ambas'  -> visitante (somente leitura), com as duas zonas  [padrão, recomendado para divulgar]
+//    '?page=visualizar'             -> visitante, só Zona Urbana
+//    '?page=visualizar&zona=rural'  -> visitante, só Zona Rural
+//    ''                             -> tela de login do Master
+var PARAMETROS_PADRAO = '?page=visualizar&zona=ambas';
+
+/* ================================================================================================ */
+
+/* Como usar na prática:
+   https://SEU_USUARIO.github.io/REPOSITORIO/            -> abre o PARAMETROS_PADRAO (visitante)
+   https://SEU_USUARIO.github.io/REPOSITORIO/?master     -> abre a tela de login do Master
+   https://SEU_USUARIO.github.io/REPOSITORIO/?page=admin -> abre o Painel Administrativo
+   Qualquer outro parâmetro (?page=visualizar&zona=rural etc.) é repassado ao app como está. */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var qs = location.search || '';
+  var repasse;
+  if (/^\?master\b/.test(qs)) repasse = '';
+  else repasse = qs || PARAMETROS_PADRAO;
+
+  var configurado = /^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+\/|macros\/)s\/[\w-]+\/exec\/?$/.test(URL_EXEC);
+  if (!configurado) {
+    $('msg').textContent = 'Falta configurar o endereço do app.';
+    var av = $('aviso'); av.style.display = 'block';
+    av.innerHTML = '<p style="max-width:340px;font-size:13px;line-height:1.5">Abra o arquivo <code>index.html</code> e troque o valor de <code>URL_EXEC</code> pelo endereço do seu app (o que termina em <code>/exec</code>).</p>';
+    document.querySelector('.barra').style.display = 'none';
+    return;
+  }
+
+  var destino = URL_EXEC.replace(/\/$/, '') + repasse;
+  var fr = $('app'), tela = $('carregando');
+  $('abrirDireto').href = destino;
+
+  fr.addEventListener('load', function () { tela.classList.add('fim'); });
+  fr.src = destino;
+
+  // Se demorar, oferece abrir direto no navegador
+  setTimeout(function () { if (!tela.classList.contains('fim')) tela.classList.add('demora'); }, 9000);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js?v=5').catch(function () {}); });
+  }
+})();
+</script>
+<noscript>Ative o JavaScript para abrir o Calendário Escolar.</noscript>
+</body>
+</html>
